@@ -1,0 +1,10 @@
+# Compiled binary and object files
+cfile
+src/*.o
+*.o
+*.out
+
+# Temporary or scratch files created during testing
+sandbox/*.tmp
+sandbox/*.log
+sandbox/test_*

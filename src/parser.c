@@ -12,11 +12,14 @@ int parse_line(char *line, char *argv[], int max_args) {
 
     while(*p!= '\0')
     {
-        while(*p != '\0' && *p!=' ')
+        while(*p != '\0' && *p==' ')
+        {
             p++;
+        }
         if(*p=='\0')
+        {
             break;
-    }
+        }
 
     if(argc >= max_args-1)
     {
@@ -26,15 +29,32 @@ int parse_line(char *line, char *argv[], int max_args) {
     if(*p=='"')
     {
         p++; //ensures token does not include "
-        argv[argc++]=p;
+        argv[argc++]=p;//stores beginning of token
         while(*p!='\0' && *p!='"')
         {
             p++;
         }
         if(*p=='\0')
         {
-            return -1
+            return -1;//unclosed "
         }
-        *p='\0';
+        *p='\0';//replaces " with null and steps forward
         p++;
     }
+    else 
+    {
+            argv[argc++] = p;
+            while (*p != '\0' && *p!=' ') 
+            {
+                p++;
+            }
+            if (*p != '\0') 
+            {
+                *p = '\0';
+                p++;
+            }
+    }
+}
+    argv[argc] = NULL;
+    return argc;
+}
